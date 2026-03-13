@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Fraunces:wght@400;600;700&family=Figtree:wght@300;400;500;600;700&display=swap");
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm saffron + deep green Indian restaurant palette */
+    --background: 0.97 0.01 80;
+    --foreground: 0.18 0.03 50;
+
+    --card: 0.99 0.008 70;
+    --card-foreground: 0.18 0.03 50;
+
+    --popover: 0.99 0.008 70;
+    --popover-foreground: 0.18 0.03 50;
+
+    /* Saffron/orange primary */
+    --primary: 0.65 0.18 48;
+    --primary-foreground: 0.99 0.005 80;
+
+    /* Deep forest green secondary */
+    --secondary: 0.3 0.09 145;
+    --secondary-foreground: 0.99 0.005 80;
+
+    --muted: 0.93 0.02 70;
+    --muted-foreground: 0.5 0.04 60;
+
+    /* Warm amber accent */
+    --accent: 0.88 0.08 80;
+    --accent-foreground: 0.25 0.07 50;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.005 80;
+
+    --border: 0.88 0.04 70;
+    --input: 0.9 0.03 70;
+    --ring: 0.65 0.18 48;
+
+    --radius: 0.75rem;
+
+    /* Chart */
+    --chart-1: 0.65 0.18 48;
+    --chart-2: 0.3 0.09 145;
+    --chart-3: 0.75 0.14 70;
+    --chart-4: 0.55 0.15 25;
+    --chart-5: 0.45 0.12 200;
+
+    /* Sidebar */
+    --sidebar: 0.25 0.06 145;
+    --sidebar-foreground: 0.97 0.01 80;
+    --sidebar-primary: 0.65 0.18 48;
+    --sidebar-primary-foreground: 0.99 0.005 80;
+    --sidebar-accent: 0.3 0.09 145;
+    --sidebar-accent-foreground: 0.97 0.01 80;
+    --sidebar-border: 0.35 0.07 145;
+    --sidebar-ring: 0.65 0.18 48;
+
+    /* Custom restaurant tokens */
+    --saffron: 0.72 0.18 55;
+    --saffron-light: 0.92 0.08 75;
+    --saffron-dark: 0.5 0.16 45;
+    --green-deep: 0.28 0.08 145;
+    --green-mid: 0.42 0.11 145;
+    --cream: 0.96 0.03 80;
+    --spice: 0.45 0.15 28;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image: radial-gradient(
+        ellipse at 15% 10%,
+        oklch(0.95 0.06 70 / 0.4) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 85% 90%,
+        oklch(0.9 0.05 145 / 0.25) 0%,
+        transparent 50%
+      ),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8851a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+@layer components {
+  .thali-card {
+    @apply relative overflow-hidden rounded-2xl bg-card border border-border transition-all duration-300;
+    box-shadow: 0 2px 12px oklch(0.65 0.18 48 / 0.08), 0 1px 3px
+      oklch(0.18 0.03 50 / 0.05);
+  }
+
+  .thali-card:hover {
+    box-shadow: 0 8px 32px oklch(0.65 0.18 48 / 0.18), 0 2px 8px
+      oklch(0.18 0.03 50 / 0.08);
+    transform: translateY(-2px);
+  }
+
+  .chat-bubble-assistant {
+    @apply bg-card border border-border rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%] sm:max-w-[75%];
+    box-shadow: 0 1px 4px oklch(0.18 0.03 50 / 0.06);
+  }
+
+  .chat-bubble-user {
+    @apply rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%] sm:max-w-[75%] text-primary-foreground;
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.18 48),
+      oklch(0.58 0.16 40)
+    );
+    box-shadow: 0 2px 8px oklch(0.65 0.18 48 / 0.3);
+  }
+
+  .price-badge {
+    @apply inline-flex items-center gap-1 font-bold text-lg;
+    color: oklch(var(--saffron));
+  }
+
+  .add-to-order-btn {
+    @apply w-full py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 text-primary-foreground;
+    background: linear-gradient(
+      135deg,
+      oklch(var(--saffron)),
+      oklch(var(--saffron-dark))
+    );
+    box-shadow: 0 3px 0 oklch(0.45 0.14 45), 0 4px 12px
+      oklch(0.65 0.18 48 / 0.25);
+  }
+
+  .add-to-order-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 oklch(0.45 0.14 45), 0 6px 16px
+      oklch(0.65 0.18 48 / 0.3);
+  }
+
+  .add-to-order-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 oklch(0.45 0.14 45), 0 2px 6px oklch(0.65 0.18 48 / 0.2);
+  }
+
+  .qty-btn {
+    @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-150;
+    background: oklch(var(--accent));
+    color: oklch(var(--accent-foreground));
+  }
+
+  .qty-btn:hover {
+    background: oklch(var(--saffron));
+    color: white;
+  }
+
+  .mandala-deco {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid oklch(0.65 0.18 48 / 0.08);
+    pointer-events: none;
+  }
+}

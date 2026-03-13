@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bundled Fonts ─────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree[wght].woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens ─────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Kawaii pastel palette */
+    --background: 0.97 0.02 340;
+    --foreground: 0.25 0.04 300;
+    --card: 1 0 0;
+    --card-foreground: 0.25 0.04 300;
+    --popover: 1 0 0;
+    --popover-foreground: 0.25 0.04 300;
+
+    /* Hot pink primary */
+    --primary: 0.62 0.22 355;
+    --primary-foreground: 1 0 0;
+
+    /* Soft lavender secondary */
+    --secondary: 0.92 0.06 290;
+    --secondary-foreground: 0.35 0.1 290;
+
+    /* Muted pastel */
+    --muted: 0.94 0.03 320;
+    --muted-foreground: 0.55 0.05 300;
+
+    /* Mint accent */
+    --accent: 0.9 0.08 165;
+    --accent-foreground: 0.3 0.08 165;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.05 320;
+    --input: 0.92 0.04 320;
+    --ring: 0.62 0.22 355;
+
+    /* Category accent colors */
+    --cat-animals: 0.88 0.1 160;      /* mint green */
+    --cat-food: 0.9 0.1 50;           /* warm peach */
+    --cat-expressions: 0.92 0.12 90;  /* sunny yellow */
+    --cat-nature: 0.87 0.1 145;       /* soft green */
+    --cat-fantasy: 0.88 0.1 290;      /* soft purple */
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.62 0.22 355;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.92 0.06 290;
+    --sidebar-accent-foreground: 0.35 0.1 290;
+    --sidebar-border: 0.88 0.05 320;
+    --sidebar-ring: 0.62 0.22 355;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+  }
+}
+
+/* ── Kawaii Background ─────────────────────────────────────── */
+.kawaii-bg {
+  background: linear-gradient(
+    135deg,
+    oklch(0.95 0.04 350) 0%,
+    oklch(0.93 0.04 300) 35%,
+    oklch(0.94 0.03 200) 70%,
+    oklch(0.95 0.04 180) 100%
+  );
+  min-height: 100vh;
+}
+
+/* ── Floating Decorations ──────────────────────────────────── */
+.deco-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.deco-bg::before {
+  content: "✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡ ✦ ✧ ♡";
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+  font-size: 1.1rem;
+  letter-spacing: 2.5rem;
+  color: oklch(0.75 0.1 330 / 0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: floatDeco 20s linear infinite;
+}
+
+.deco-bg::after {
+  content: "⭐ 💫 ⭐ 💫 ⭐ 💫 ⭐ 💫 ⭐ 💫 ⭐ 💫 ⭐ 💫 ⭐ 💫";
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  font-size: 1.2rem;
+  letter-spacing: 3rem;
+  color: oklch(0.75 0.1 80 / 0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: floatDeco 25s linear infinite reverse;
+}
+
+@keyframes floatDeco {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Sticker Card ──────────────────────────────────────────── */
+.sticker-card {
+  border-radius: 1.5rem;
+  background: white;
+  border: 3px solid white;
+  box-shadow:
+    0 4px 0 oklch(0.85 0.06 320),
+    0 8px 20px oklch(0.7 0.08 320 / 0.15);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+
+.sticker-card:hover {
+  transform: translateY(-6px) rotate(1deg);
+  box-shadow:
+    0 8px 0 oklch(0.82 0.08 320),
+    0 16px 32px oklch(0.7 0.08 320 / 0.22);
+}
+
+.sticker-card:nth-child(even):hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.sticker-card.collected {
+  border-color: oklch(0.82 0.18 0);
+  box-shadow:
+    0 4px 0 oklch(0.72 0.18 0),
+    0 8px 20px oklch(0.7 0.18 0 / 0.25),
+    0 0 0 4px oklch(0.9 0.12 0 / 0.4);
+}
+
+/* ── Heart Button ──────────────────────────────────────────── */
+.heart-btn {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.heart-btn:hover {
+  transform: scale(1.2);
+}
+
+.heart-btn:active {
+  transform: scale(0.85);
+}
+
+.heart-btn.collected-heart {
+  animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* ── Collected Ribbon ──────────────────────────────────────── */
+.collected-ribbon {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: linear-gradient(135deg, oklch(0.7 0.22 355), oklch(0.65 0.25 20));
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0 1.4rem 0 1rem;
+  z-index: 10;
+  text-transform: uppercase;
+}
+
+/* ── Category Pills ────────────────────────────────────────── */
+.category-tab {
+  border-radius: 999px;
+  font-weight: 700;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: "Outfit", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.category-tab:hover {
+  transform: scale(1.05);
+}
+
+.category-tab:active {
+  transform: scale(0.95);
+}
+
+/* ── Loading Skeleton ──────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-card {
+  background: linear-gradient(
+    90deg,
+    oklch(0.94 0.02 320) 25%,
+    oklch(0.97 0.01 320) 50%,
+    oklch(0.94 0.02 320) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 1.5rem;
+}
+
+/* ── Collection Badge ──────────────────────────────────────── */
+.collection-badge {
+  background: linear-gradient(135deg, oklch(0.62 0.22 355), oklch(0.58 0.22 300));
+  color: white;
+  border-radius: 999px;
+  font-weight: 800;
+  font-family: "Outfit", sans-serif;
+}
